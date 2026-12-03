@@ -21,11 +21,11 @@
     "magicpods-fork": {
       "flake": false,
       "locked": {
-        "lastModified": 1794685075,
-        "narHash": "sha256-lqXrT+8PW5Bi2j9Xj9DCwF6xWTi1hbaijC8s71mUxtU=",
+        "lastModified": 1796323635,
+        "narHash": "sha256-5TTtSeq6p78U8cmKS2vS5fC8nqw31i9RAtp/z9YOvF8=",
         "owner": "haileyok",
         "repo": "MagicPodsLinux",
-        "rev": "9c588793f6ae573d6f364ffaa2c607a26de2bdcf",
+        "rev": "8497853486588c568d2ee4846a05be96630568ba",
         "type": "github"
       },
       "original": {
@@ -38,11 +38,11 @@
     "magicpods-fork-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1794685052,
-        "narHash": "sha256-+U51KzrZQ+AQCUkBZqU87VtrunmExJ/1rsoUlTUd6JU=",
+        "lastModified": 1796323635,
+        "narHash": "sha256-P6wDJ2QmOBQX+5AkM+FvzZ5cBgPK5r8v3fktL1Pbylk=",
         "owner": "haileyok",
         "repo": "MagicPodsCore",
-        "rev": "711bef530cf9babb857ee529081750b4c8f871e1",
+        "rev": "40c3d2ceefb43b9741d0a85d161b99f18fdefcf6",
         "type": "github"
       },
       "original": {
@@ -70,11 +70,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795085501,
-        "narHash": "sha256-S5keGWzaKpuXo9MNoIC2FfTIuTyTnx8P4NhYJMEsTLI=",
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0bb8272318b4ca41bf0edc6224df3e3e3046b70d",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
         "type": "github"
       },
       "original": {
