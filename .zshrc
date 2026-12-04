@@ -72,6 +72,9 @@ export XCURSOR_SIZE=24
 # Set SHELL to nix zsh so zellij uses it for panes
 export SHELL="$HOME/.nix-profile/bin/zsh"
 
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+[ -S "$SSH_AUTH_SOCK" ] || ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+
 # Pin the forwarded SSH agent to a stable path BEFORE exec'ing zellij.
 #
 # Zellij is client/server: panes inherit the *server's* environment, which is

@@ -341,6 +341,9 @@
         thunar
         xdg-desktop-portal-wlr
         bibata-cursors
+        # Screen casting: Miracast/WFD (needs wifi P2P) and Chromecast sender CLI
+        gnome-network-displays
+        catt
       ];
 
       apps = with pkgs; [
