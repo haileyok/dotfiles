@@ -227,6 +227,18 @@ README.md              Human-facing install instructions (numbered steps)
   `dependencies/*/CMakeLists.txt` for version changes and update the pinned
   sources + hashes. (librepods was evaluated and dropped 2026-10-10: the
   nixpkgs package is the abandoned Qt branch, feature-poor vs. MagicPods.)
+- **Discord is patched locally (`discordPatched` in `flake.nix`).** Discord
+  >= 1.0.171 resolves its native node modules only through
+  `localModulesRoot`/`standaloneModules` in `resources/build_info.json`; the
+  old fallback that registered `<userData>/<version>/modules` on
+  `Module.globalPaths` is gone, so nixpkgs' `stageModules` symlink is never
+  consulted. On a nixpkgs pin without the upstream `postInstall` fix the app
+  dies before any window appears with `Cannot find module
+  'discord_desktop_core'` — silently, because the launcher redirects stdout to
+  `/dev/null` when it is not a TTY (diagnose with `script -qec discord /dev/null`).
+  The override writes `localModulesRoot` into the *unwrapped* package's
+  `build_info.json`, mirroring what nixpkgs does now. After a nixpkgs bump,
+  try plain `discord` again and drop the override once it starts.
 
 ## Conventions
 

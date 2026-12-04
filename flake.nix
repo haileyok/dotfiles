@@ -102,6 +102,30 @@
         '';
       });
 
+      # Discord >= 1.0.171 resolves its native node modules
+      # (discord_desktop_core, discord_voice, ...) ONLY through the
+      # `localModulesRoot`/`standaloneModules` fields of
+      # resources/build_info.json. The old fallback that registered
+      # "<userData>/<version>/modules" on Module.globalPaths is gone, so the
+      # store path symlinked by nixpkgs' stageModules is never consulted and
+      # the app dies at startup with "Cannot find module
+      # 'discord_desktop_core'" (window never appears; the launcher hides the
+      # error unless stdout is a TTY). nixpkgs fixed this by patching
+      # build_info.json in postInstall — replicate that here until the pinned
+      # nixpkgs carries the fix. Drop this once bumping nixpkgs fixes Discord
+      # on its own.
+      discordPatched = pkgs.discord.override {
+        unwrappedDiscord = pkgs.discord.passthru.unwrappedDiscord.overrideAttrs (old: {
+          nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.jq ];
+          postInstall = (old.postInstall or "") + ''
+            jq --arg root "$out/opt/Discord/modules" \
+              '. + { disableUpdater: true, localModulesRoot: $root }' \
+              "$out/opt/Discord/resources/build_info.json" > build_info.json
+            install -m444 build_info.json "$out/opt/Discord/resources/build_info.json"
+          '';
+        });
+      };
+
       # The public release no longer vendors dependencies (the old pin had a
       # committed vendor/ tree; the new one has an inconsistent one), so nix
       # fetches them via go mod download and we must track the vendor hash.
@@ -351,7 +375,7 @@
         _1password-gui
         slack
         spotify
-        discord
+        discordPatched # see the discordPatched comment above
         signal-desktop
         bitwarden-desktop
         zoom-us
