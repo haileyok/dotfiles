@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795166449,
-        "narHash": "sha256-MSf9Ht107VyIVXNNKPPpaU+9ufoEXHyvYdI/nbq8JDY=",
+        "lastModified": 1796341514,
+        "narHash": "sha256-c1EQ4xDRss/C1090/ZVS0mBD3eTl72UuOpoPeOuhuj0=",
         "owner": "haileyok",
         "repo": "engram-garden",
-        "rev": "6a47427ae3de6dfd272fa23ebbfc3e7a9ff74696",
+        "rev": "7f07396667dd286ff281de4c8bb0f8ccc24e0c2f",
         "type": "github"
       },
       "original": {
@@ -70,11 +70,19 @@
     },
     "nixpkgs_2": {
       "locked": {
+<<<<<<< Updated upstream
         "lastModified": 1795234589,
         "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
         "owner": "nixos",
         "repo": "nixpkgs",
         "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+=======
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+>>>>>>> Stashed changes
         "type": "github"
       },
       "original": {
